@@ -14,6 +14,9 @@ cd riptide-reproduce/kits/exact-vector-search
 ./run.sh full       # the larger version (a cloud CPU or GPU)
 ```
 
+Every kit prints, for each baseline it runs, the values that library returned and its error against the exact
+answer, and saves every one of them to `errors.csv`, so you can see the other libraries' errors on your own machine.
+
 Each kit has a `README.md` (what you will see, how long it takes, what it costs on a cloud machine), a seeded data
 generator, one `run.sh`, and an `EXPECTED.md` with the values we got on AWS Graviton (Arm) and Intel Xeon (x86).
 Requirements: Python 3.10+, and for some kits the public [Raya SDK 0.4.0](https://riptidecompute.com/download)
