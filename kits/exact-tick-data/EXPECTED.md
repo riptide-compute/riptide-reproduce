@@ -21,5 +21,6 @@ AWS Graviton3 and Intel Xeon Sapphire Rapids, Python 3.12, pandas 2.3.3, polars 
 | polars, reference-relative | 100% | 99.95% |
 | two-pass per window | 99.995% | 100% |
 
-SciPy's float64 FFT lead–lag products: exact before rounding on 59.8% of lags, after rounding on 100% at this size.
+SciPy's float64 FFT lead–lag products: exact before rounding on 59.8% of lags on Graviton3 and 58.2% on Xeon (the
+float path differs between the two CPUs); after rounding to integers, 100% at this size.
 `errors.csv` has every sampled window (value, exact, relative error) and every lag.
