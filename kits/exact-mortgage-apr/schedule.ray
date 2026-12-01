@@ -1,0 +1,40 @@
+// Integer-cent amortization (conventions C1-C3 of the paper) in Raya, with BigInt for the payment formula.
+// Prints the loan count, the half-cent-tie loans, the sum of total-paid cents and an order-dependent checksum,
+// which match the Python reference (run.py) on any machine.
+import 'raya:io';
+
+const int D = 1200000;
+
+BigInt halfUp(BigInt num, BigInt den) => (BigInt.two * num + den) ~/ (BigInt.two * den);
+
+void main(List<String> args) {
+  final lines = File(args.isEmpty ? 'loans.csv' : args[0]).readAsLinesSync();
+  final dd = BigInt.from(D);
+  const p61 = 2305843009213693951; // 2^61 - 1
+  var sum = BigInt.zero, check = 0, tieLoans = 0, k = 0;
+  for (final line in lines) {
+    if (line.isEmpty) continue;
+    final f = line.split(',');
+    final l = int.parse(f[0]), r = int.parse(f[1]), n = int.parse(f[2]);
+    final pw = (dd + BigInt.from(r)).pow(n);
+    final pay = halfUp(BigInt.from(l) * BigInt.from(r) * pw, dd * (pw - dd.pow(n))).toInt();
+    var b = l, total = 0, ties = 0;
+    for (var m = 0; m < n; m++) {
+      final num = b * r;                       // fits in 64 bits
+      if ((2 * num) % (2 * D) == D) ties++;
+      final interest = (2 * num + D) ~/ (2 * D);
+      if (m == n - 1) {
+        total += b + interest;
+        b = 0;
+      } else {
+        total += pay;
+        b -= pay - interest;
+      }
+    }
+    if (ties > 0) tieLoans++;
+    sum += BigInt.from(total);
+    k++;
+    check = ((BigInt.from(check) + BigInt.from(total % p61) * BigInt.from(k)) % BigInt.from(p61)).toInt();
+  }
+  print('loans $k  tie_loans_all_sets $tieLoans  total_cents $sum  checksum $check');
+}

@@ -1,0 +1,2 @@
+numpy==2.3.5
+numpy-financial==1.0.0

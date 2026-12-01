@@ -1,0 +1,7 @@
+.venv/
+results.json
+errors.csv
+*.csv
+*.npy
+log.txt
+__pycache__/

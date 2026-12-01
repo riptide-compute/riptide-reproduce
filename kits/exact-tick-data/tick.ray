@@ -1,0 +1,58 @@
+// Exact rolling sums (window 100) and lead-lag cross-products in plain Raya loops on the same integer data
+// as run.py --size small. Prints checksums that match run.py's "raya_compare_*" values on any machine.
+// Public Raya 0.4.0 runs these loops as written; the fast vector kernels from the paper are on Raya main.
+import 'raya:io';
+
+const int p61 = 2305843009213693951;
+
+int mulmod(int a, int b) => ((BigInt.from(a) * BigInt.from(b)) % BigInt.from(p61)).toInt();
+
+int checksum(List<int> v) {
+  var c = 0;
+  for (var k = 0; k < v.length; k++) {
+    c = (c + mulmod(v[k] % p61, k + 1)) % p61;
+  }
+  return c;
+}
+
+void main(List<String> args) {
+  final tr = File('trades.csv').readAsLinesSync().where((l) => l.isNotEmpty).toList();
+  final n = tr.length;
+  final p = List<int>.filled(n, 0), q = List<int>.filled(n, 0);
+  for (var i = 0; i < n; i++) {
+    final f = tr[i].split(',');
+    p[i] = int.parse(f[0]);
+    q[i] = int.parse(f[1]);
+  }
+  final p0 = p[0];
+  const w = 100;
+  final out = <int>[];
+  var sq = 0, spq = 0, sp = 0, sp2 = 0;
+  for (var i = 0; i < n; i++) {
+    final r = p[i] - p0;
+    sq += q[i]; spq += r * q[i]; sp += r; sp2 += r * r;
+    if (i >= w) {
+      final ro = p[i - w] - p0;
+      sq -= q[i - w]; spq -= ro * q[i - w]; sp -= ro; sp2 -= ro * ro;
+    }
+    if (i >= w - 1) out..add(sq)..add(spq)..add(sp)..add(sp2);
+  }
+  print('rolling_checksum ${checksum(out)}');
+
+  final bl = File('bins.csv').readAsLinesSync().where((l) => l.isNotEmpty).toList();
+  final nb = bl.length;
+  final a = List<int>.filled(nb, 0), b = List<int>.filled(nb, 0);
+  for (var i = 0; i < nb; i++) {
+    final f = bl[i].split(',');
+    a[i] = int.parse(f[0]);
+    b[i] = int.parse(f[1]);
+  }
+  const lags = 256;
+  final c = List<int>.filled(lags, 0);
+  for (var l = 0; l < lags; l++) {
+    var s = 0;
+    for (var k = 0; k + l < nb; k++) s += a[k] * b[k + l];
+    c[l] = s;
+  }
+  print('leadlag_checksum ${checksum(c)}');
+}
