@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these kits, please cite them as below."
+title: "Riptide reproduction kits"
+authors:
+  - family-names: Torres
+    given-names: Samario
+    affiliation: Riptide
+date-released: 2026-12-01
+url: "https://github.com/riptide-compute/riptide-reproduce"
+license: Apache-2.0
