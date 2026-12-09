@@ -19,8 +19,13 @@ answer, and saves every one of them to `errors.csv`, so you can see the other li
 
 Each kit has a `README.md` (what you will see, how long it takes, what it costs on a cloud machine), a seeded data
 generator, one `run.sh`, and an `EXPECTED.md` with the values we got on AWS Graviton (Arm) and Intel Xeon (x86).
-Requirements: Python 3.10+, and for some kits the public [Raya SDK 0.4.0](https://riptidecompute.com/download)
-or [Riptorch 0.4.0](https://pypi.org/project/riptorch/) (`pip install riptorch==0.4.0`), installed by `run.sh`.
+Requirements: Python 3.10+, and for some kits the public [Raya SDK 0.4.0](https://riptidecompute.com/downloads/0.4.0/SHA256SUMS)
+(files under `https://riptidecompute.com/downloads/0.4.0/`) or [Riptorch 0.4.0](https://pypi.org/project/riptorch/)
+(`pip install riptorch==0.4.0`), installed by `run.sh`.
+
+Kits use the public 0.4.0 releases, which stay installable. Newer Riptorch and Riptide SDK versions are available by
+licence or invitation ([riptidecompute.com/access](https://riptidecompute.com/access)); the pinned 0.4.0 installs here
+keep working, so every published result can still be checked.
 
 ## Kits
 
